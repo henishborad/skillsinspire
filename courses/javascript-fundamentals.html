@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Fundamentals - SkillsInspire</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SkillsInspire</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../index.html#courses" class="nav-link">Courses</a></li>
+                <li><a href="../index.html#about" class="nav-link">About</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="margin-top: 80px;">
+        <div class="container">
+            <div class="course-detail">
+                <div class="course-header">
+                    <div class="course-image">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h1>JavaScript Fundamentals</h1>
+                    <p class="course-description">Master the basics of JavaScript programming with hands-on exercises and real-world projects. This comprehensive course will take you from complete beginner to confident JavaScript developer.</p>
+                    
+                    <div class="course-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>8 weeks</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-signal"></i>
+                            <span>Beginner</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-users"></i>
+                            <span>2,847 students</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-star"></i>
+                            <span>4.8/5 rating</span>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <h3>Your Progress</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="courseProgress" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text" id="progressText">Progress: 0% Complete (0/16 lessons)</p>
+                    </div>
+                </div>
+
+                <div class="course-content-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="syllabus">Syllabus</button>
+                        <button class="tab-btn" data-tab="overview">Overview</button>
+                        <button class="tab-btn" data-tab="projects">Projects</button>
+                        <button class="tab-btn" data-tab="quiz">Practice Quiz</button>
+                    </div>
+
+                    <!-- Syllabus Tab -->
+                    <div class="tab-content active" id="syllabus">
+                        <div class="course-syllabus">
+                            <h3>Course Syllabus</h3>
+                            <p>This course is structured into 4 comprehensive modules, each building upon the previous one. Click on any module to expand and see the detailed lessons.</p>
+                            
+                            <div class="syllabus-item">
+                                <div class="syllabus-header" onclick="toggleSyllabusItem(this)">
+                                    <h4>Module 1: Introduction to JavaScript</h4>
+                                    <div class="module-info">
+                                        <span class="module-duration">Week 1-2</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="syllabus-content">
+                                    <p class="module-description">Get started with JavaScript fundamentals and set up your development environment.</p>
+                                    <div class="lesson-item">
+                                        <span>1.1 What is JavaScript?</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">15 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>1.2 Setting up Development Environment</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">20 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>1.3 Your First JavaScript Program</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">25 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>1.4 JavaScript in the Browser vs Node.js</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">18 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="syllabus-item">
+                                <div class="syllabus-header" onclick="toggleSyllabusItem(this)">
+                                    <h4>Module 2: Variables and Data Types</h4>
+                                    <div class="module-info">
+                                        <span class="module-duration">Week 3-4</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="syllabus-content">
+                                    <p class="module-description">Learn about JavaScript data types, variables, and how to work with different kinds of data.</p>
+                                    <div class="lesson-item">
+                                        <span>2.1 Declaring Variables (let, const, var)</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">22 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>2.2 Primitive Data Types</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">28 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>2.3 Type Conversion and Coercion</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">24 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>2.4 Working with Strings and Numbers</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">30 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="syllabus-item">
+                                <div class="syllabus-header" onclick="toggleSyllabusItem(this)">
+                                    <h4>Module 3: Control Structures</h4>
+                                    <div class="module-info">
+                                        <span class="module-duration">Week 5-6</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="syllabus-content">
+                                    <p class="module-description">Master conditional statements, loops, and error handling to control program flow.</p>
+                                    <div class="lesson-item">
+                                        <span>3.1 Conditional Statements (if, else, else if)</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">26 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>3.2 Loops and Iteration (for, while, do-while)</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">32 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>3.3 Switch Statements</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">18 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>3.4 Error Handling (try, catch, finally)</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">24 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="syllabus-item">
+                                <div class="syllabus-header" onclick="toggleSyllabusItem(this)">
+                                    <h4>Module 4: Functions and Scope</h4>
+                                    <div class="module-info">
+                                        <span class="module-duration">Week 7-8</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="syllabus-content">
+                                    <p class="module-description">Dive deep into functions, scope, closures, and advanced function concepts.</p>
+                                    <div class="lesson-item">
+                                        <span>4.1 Function Declaration and Expression</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">28 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>4.2 Arrow Functions and Modern Syntax</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">25 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>4.3 Scope and Closures</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">35 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="lesson-item">
+                                        <span>4.4 Higher-Order Functions</span>
+                                        <div class="lesson-meta">
+                                            <span class="lesson-duration">30 min</span>
+                                            <div class="lesson-status" onclick="toggleLessonStatus(this)">
+                                                <i class="fas fa-check" style="display: none;"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overview Tab -->
+                    <div class="tab-content" id="overview">
+                        <div class="course-overview">
+                            <h3>Course Overview</h3>
+                            
+                            <div class="overview-section">
+                                <h4>What You'll Learn</h4>
+                                <ul class="learning-objectives">
+                                    <li><i class="fas fa-check-circle"></i> Understand JavaScript syntax and fundamental concepts</li>
+                                    <li><i class="fas fa-check-circle"></i> Work with variables, data types, and operators</li>
+                                    <li><i class="fas fa-check-circle"></i> Master control structures like loops and conditionals</li>
+                                    <li><i class="fas fa-check-circle"></i> Create and use functions effectively</li>
+                                    <li><i class="fas fa-check-circle"></i> Understand scope, closures, and advanced concepts</li>
+                                    <li><i class="fas fa-check-circle"></i> Build real-world projects and applications</li>
+                                </ul>
+                            </div>
+
+                            <div class="overview-section">
+                                <h4>Prerequisites</h4>
+                                <p>This course is designed for complete beginners. No prior programming experience is required. You'll need:</p>
+                                <ul>
+                                    <li>A computer with internet access</li>
+                                    <li>A modern web browser (Chrome, Firefox, Safari, or Edge)</li>
+                                    <li>A text editor (we'll help you set up VS Code)</li>
+                                    <li>Enthusiasm to learn!</li>
+                                </ul>
+                            </div>
+
+                            <div class="overview-section">
+                                <h4>Course Structure</h4>
+                                <div class="structure-grid">
+                                    <div class="structure-item">
+                                        <i class="fas fa-video"></i>
+                                        <h5>Video Lessons</h5>
+                                        <p>16 comprehensive video lessons with clear explanations and examples</p>
+                                    </div>
+                                    <div class="structure-item">
+                                        <i class="fas fa-code"></i>
+                                        <h5>Hands-on Coding</h5>
+                                        <p>Practice exercises and coding challenges after each lesson</p>
+                                    </div>
+                                    <div class="structure-item">
+                                        <i class="fas fa-project-diagram"></i>
+                                        <h5>Real Projects</h5>
+                                        <p>Build 3 complete projects to apply your knowledge</p>
+                                    </div>
+                                    <div class="structure-item">
+                                        <i class="fas fa-question-circle"></i>
+                                        <h5>Quizzes</h5>
+                                        <p>Test your understanding with interactive quizzes</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overview-section">
+                                <h4>Learning Path</h4>
+                                <div class="learning-path">
+                                    <div class="path-step">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Foundation</h5>
+                                            <p>Learn JavaScript basics and set up your environment</p>
+                                        </div>
+                                    </div>
+                                    <div class="path-step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Data & Variables</h5>
+                                            <p>Master data types, variables, and basic operations</p>
+                                        </div>
+                                    </div>
+                                    <div class="path-step">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Control Flow</h5>
+                                            <p>Learn to control program execution with conditions and loops</p>
+                                        </div>
+                                    </div>
+                                    <div class="path-step">
+                                        <div class="step-number">4</div>
+                                        <div class="step-content">
+                                            <h5>Functions</h5>
+                                            <p>Create reusable code with functions and understand scope</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Tab -->
+                    <div class="tab-content" id="projects">
+                        <div class="course-projects">
+                            <h3>Course Projects</h3>
+                            <p>Apply your JavaScript knowledge by building these real-world projects:</p>
+                            
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h4>Project 1: Interactive Calculator</h4>
+                                    <span class="project-difficulty">Beginner</span>
+                                </div>
+                                <div class="project-content">
+                                    <p>Build a fully functional calculator with a clean interface. This project will help you practice:</p>
+                                    <ul>
+                                        <li>Variables and data types</li>
+                                        <li>Functions and event handling</li>
+                                        <li>DOM manipulation</li>
+                                        <li>Basic error handling</li>
+                                    </ul>
+                                    <div class="project-demo">
+                                        <h5>Try it yourself:</h5>
+                                        <div class="calculator-demo">
+                                            <div class="calc-display">
+                                                <input type="text" id="calcDisplay" readonly value="0">
+                                            </div>
+                                            <div class="calc-buttons">
+                                                <button onclick="clearCalc()">C</button>
+                                                <button onclick="appendToCalc('/')">/</button>
+                                                <button onclick="appendToCalc('*')">*</button>
+                                                <button onclick="deleteLast()">←</button>
+                                                <button onclick="appendToCalc('7')">7</button>
+                                                <button onclick="appendToCalc('8')">8</button>
+                                                <button onclick="appendToCalc('9')">9</button>
+                                                <button onclick="appendToCalc('-')">-</button>
+                                                <button onclick="appendToCalc('4')">4</button>
+                                                <button onclick="appendToCalc('5')">5</button>
+                                                <button onclick="appendToCalc('6')">6</button>
+                                                <button onclick="appendToCalc('+')">+</button>
+                                                <button onclick="appendToCalc('1')">1</button>
+                                                <button onclick="appendToCalc('2')">2</button>
+                                                <button onclick="appendToCalc('3')">3</button>
+                                                <button onclick="calculateResult()" class="calc-equals" rowspan="2">=</button>
+                                                <button onclick="appendToCalc('0')" class="calc-zero">0</button>
+                                                <button onclick="appendToCalc('.')">.</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h4>Project 2: Todo List Application</h4>
+                                    <span class="project-difficulty">Intermediate</span>
+                                </div>
+                                <div class="project-content">
+                                    <p>Create a dynamic todo list with add, edit, delete, and filter functionality. You'll learn:</p>
+                                    <ul>
+                                        <li>Array manipulation methods</li>
+                                        <li>Local storage for data persistence</li>
+                                        <li>Advanced DOM manipulation</li>
+                                        <li>Event delegation</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h4>Project 3: Weather Dashboard</h4>
+                                    <span class="project-difficulty">Advanced</span>
+                                </div>
+                                <div class="project-content">
+                                    <p>Build a weather application that fetches data from an API and displays beautiful weather information:</p>
+                                    <ul>
+                                        <li>API integration and fetch requests</li>
+                                        <li>Asynchronous JavaScript (Promises)</li>
+                                        <li>Error handling for network requests</li>
+                                        <li>Dynamic content generation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Tab -->
+                    <div class="tab-content" id="quiz">
+                        <div class="practice-quiz">
+                            <h3>Practice Quiz</h3>
+                            <p>Test your JavaScript knowledge with this interactive quiz. Don't worry - you can retake it as many times as you want!</p>
+                            
+                            <div id="quizContainer">
+                                <button class="btn btn-primary" onclick="startQuiz()">Start Practice Quiz</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-actions">
+                    <button class="btn btn-primary btn-large" onclick="startLearning()">
+                        <i class="fas fa-play"></i> Start Learning
+                    </button>
+                    <button class="btn btn-secondary" onclick="addToWishlist()">
+                        <i class="fas fa-heart"></i> Add to Wishlist
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareCourse()">
+                        <i class="fas fa-share"></i> Share Course
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillsInspire</span>
+                </div>
+                <p>&copy; 2024 SkillsInspire. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <script>
+        // Course-specific JavaScript
+        
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                
+                // Update active tab button
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Update active tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Calculator functionality
+        let calcDisplay = '';
+        
+        function appendToCalc(value) {
+            const display = document.getElementById('calcDisplay');
+            if (display.value === '0' && value !== '.') {
+                display.value = value;
+            } else {
+                display.value += value;
+            }
+        }
+        
+        function clearCalc() {
+            document.getElementById('calcDisplay').value = '0';
+        }
+        
+        function deleteLast() {
+            const display = document.getElementById('calcDisplay');
+            if (display.value.length > 1) {
+                display.value = display.value.slice(0, -1);
+            } else {
+                display.value = '0';
+            }
+        }
+        
+        function calculateResult() {
+            const display = document.getElementById('calcDisplay');
+            try {
+                const result = eval(display.value);
+                display.value = result;
+            } catch (error) {
+                display.value = 'Error';
+                setTimeout(() => {
+                    display.value = '0';
+                }, 1500);
+            }
+        }
+
+        // Quiz functionality
+        const quizQuestions = [
+            {
+                question: "Which of the following is the correct way to declare a variable in JavaScript?",
+                options: [
+                    "var myVariable = 5;",
+                    "variable myVariable = 5;",
+                    "v myVariable = 5;",
+                    "declare myVariable = 5;"
+                ],
+                correct: 0
+            },
+            {
+                question: "What will be the output of: console.log(typeof null);",
+                options: [
+                    "null",
+                    "undefined",
+                    "object",
+                    "boolean"
+                ],
+                correct: 2
+            },
+            {
+                question: "Which method is used to add an element to the end of an array?",
+                options: [
+                    "append()",
+                    "push()",
+                    "add()",
+                    "insert()"
+                ],
+                correct: 1
+            },
+            {
+                question: "What is the correct syntax for a for loop in JavaScript?",
+                options: [
+                    "for (i = 0; i <= 5; i++)",
+                    "for i = 1 to 5",
+                    "for (i = 0; i <= 5)",
+                    "for (i <= 5; i++)"
+                ],
+                correct: 0
+            },
+            {
+                question: "Which of the following is NOT a JavaScript data type?",
+                options: [
+                    "String",
+                    "Boolean",
+                    "Float",
+                    "Number"
+                ],
+                correct: 2
+            }
+        ];
+
+        function startQuiz() {
+            const container = document.getElementById('quizContainer');
+            const quiz = createQuiz(quizQuestions);
+            quiz.render(container);
+        }
+
+        // Course action functions
+        function startLearning() {
+            showNotification('Welcome to JavaScript Fundamentals! Let\'s start your coding journey! 🚀', 'success');
+            // Here you would typically redirect to the first lesson
+        }
+
+        function addToWishlist() {
+            showNotification('JavaScript Fundamentals added to your wishlist! ❤️', 'success');
+        }
+
+        function shareCourse() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'JavaScript Fundamentals - SkillsInspire',
+                    text: 'Check out this amazing JavaScript course!',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                navigator.clipboard.writeText(window.location.href);
+                showNotification('Course link copied to clipboard! 📋', 'success');
+            }
+        }
+
+        // Progress tracking
+        function updateCourseProgress() {
+            const totalLessons = document.querySelectorAll('.lesson-status').length;
+            const completedLessons = document.querySelectorAll('.lesson-status.completed').length;
+            const progress = Math.round((completedLessons / totalLessons) * 100);
+            
+            const progressFill = document.getElementById('courseProgress');
+            const progressText = document.getElementById('progressText');
+            
+            if (progressFill && progressText) {
+                progressFill.style.width = `${progress}%`;
+                progressText.textContent = `Progress: ${progress}% Complete (${completedLessons}/${totalLessons} lessons)`;
+            }
+        }
+
+        // Override the global function to update course progress
+        const originalToggleLessonStatus = window.toggleLessonStatus;
+        window.toggleLessonStatus = function(statusElement) {
+            originalToggleLessonStatus(statusElement);
+            updateCourseProgress();
+        };
+
+        // Initialize progress on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCourseProgress();
+        });
+    </script>
